@@ -1,0 +1,13 @@
+"""Synthetic PR-gate fixture (unsafe, High): a host name from the request reaches a shell."""
+import subprocess
+
+from flask import Flask, request
+
+app = Flask(__name__)
+
+
+@app.route("/ping")
+def ping():
+    host = request.args.get("host", "")
+    out = subprocess.check_output("ping -c 1 " + host, shell=True)
+    return out
