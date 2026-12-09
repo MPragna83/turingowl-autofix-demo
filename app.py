@@ -15,7 +15,9 @@ def hello():
 @app.route("/ping")
 def ping():
     host = request.args.get("host", "")
-    return subprocess.check_output("ping -c 1 " + host, shell=True)
+    if not host or host.startswith("-"):
+        return "Invalid host", 400
+    return subprocess.check_output(["ping", "-c", "1", host])
 
 
 if __name__ == "__main__":
